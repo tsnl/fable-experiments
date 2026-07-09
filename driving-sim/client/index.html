@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>city drive</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>🚗</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0e12;
+               font-family: system-ui, -apple-system, sans-serif; }
+  canvas { display: block; }
+
+  #hud { position: fixed; left: 18px; bottom: 16px; color: #eef3f8;
+         text-shadow: 0 1px 4px rgba(0,0,0,.7); user-select: none; }
+  #speed { font-size: 46px; font-weight: 700; line-height: 1; }
+  #speed small { font-size: 16px; font-weight: 400; opacity: .8; }
+  #meta { margin-top: 4px; font-size: 14px; opacity: .85; }
+
+  #status { position: fixed; top: 14px; left: 18px; font-size: 13px;
+            color: rgba(238,243,248,.75); text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+
+  #tips { position: fixed; right: 18px; bottom: 16px; text-align: right;
+          color: rgba(238,243,248,.7); font-size: 13px; line-height: 1.6;
+          text-shadow: 0 1px 4px rgba(0,0,0,.7); user-select: none; }
+
+  #flash { position: fixed; inset: 0; pointer-events: none;
+           background: rgba(255,64,40,.28); opacity: 0; transition: opacity .5s; }
+
+  #overlay { position: fixed; inset: 0; display: flex; align-items: center;
+             justify-content: center; text-align: center; cursor: pointer;
+             background: rgba(8,12,18,.85); color: #eef3f8; z-index: 10; }
+  #overlay h1 { font-size: 42px; margin: 0 0 10px; letter-spacing: 1px; }
+  #overlay p { margin: 6px 0; opacity: .85; }
+  #overlay .go { margin-top: 18px; font-weight: 700; font-size: 18px; }
+  #overlay.hidden { display: none; }
+</style>
+</head>
+<body>
+<div id="flash"></div>
+<div id="status">connecting…</div>
+<div id="hud">
+  <div id="speed">0<small> km/h</small></div>
+  <div id="meta">D &nbsp;·&nbsp; incidents: 0</div>
+</div>
+<div id="tips">
+  W / S — throttle, brake &amp; reverse<br>
+  A / D — steer &nbsp;·&nbsp; Space — handbrake<br>
+  C — camera &nbsp;·&nbsp; H — horn &nbsp;·&nbsp; R — reset
+</div>
+<div id="overlay">
+  <div>
+    <h1>city drive</h1>
+    <p>an authoritative-server driving sim — every car, light and pedestrian<br>
+       you see is simulated in Python on the server.</p>
+    <p>please drive responsibly.</p>
+    <p class="go">click to drive</p>
+  </div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
