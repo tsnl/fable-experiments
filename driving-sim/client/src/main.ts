@@ -6,6 +6,7 @@ import { PedPool, PlayerPool, TrafficPool } from './actors'
 import { EngineAudio } from './audio'
 import { Hud } from './hud'
 import { Input } from './input'
+import { Minimap } from './minimap'
 import { Connection } from './net'
 import { Scenery } from './scene'
 import type { PlayerState, Welcome } from './types'
@@ -52,6 +53,7 @@ function start(welcome: Welcome): void {
   const traffic = new TrafficPool(scene, welcome.trafficColors)
   const peds = new PedPool(scene, welcome.pedCount, scenery)
   const players = new PlayerPool(scene, scenery, welcome.playerId)
+  const minimap = new Minimap(welcome.city)
 
   const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.1, 900)
   camera.position.set(0, 60, 60)
@@ -88,6 +90,7 @@ function start(welcome: Welcome): void {
 
     const own = conn.own(welcome.playerId)
     players.update(state.players, own, input.state.back, dt)
+    minimap.update(state, welcome.playerId, own)
 
     const me = own ?? state.players.find((p) => p.id === welcome.playerId) ?? null
     if (me) {

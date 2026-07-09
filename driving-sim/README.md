@@ -36,6 +36,9 @@ other driving.
 | H | horn |
 | R | reset car to spawn |
 
+The minimap (top-right) shows the whole city live: traffic in gray,
+pedestrians in amber, other drivers as blue triangles, you as the red one.
+
 ## Architecture
 
 ```
